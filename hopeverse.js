@@ -35584,16 +35584,10 @@ i love you. here's to you, to us, and to all the stories we haven't made yet.`,
           " held gently here"
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "observatory-tools", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "room-section-kicker", children: "THE BUCKET LIST" }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Dreams, {})
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "room-section-kicker", children: "A LETTER TO YOUR FUTURE SELF" }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(FutureLetter, {})
-        ] })
-      ] })
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "observatory-tools", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "room-section-kicker", children: "A LETTER TO YOUR FUTURE SELF" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(FutureLetter, {})
+      ] }) })
     ] });
   }
   function GardenScene({ onCastle, onFinale, motionOn, onMotion }) {
@@ -35691,11 +35685,6 @@ i love you. here's to you, to us, and to all the stories we haven't made yet.`,
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("small", { children: "Add a photograph in images/hope and enable it in the photo configuration." })
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("nav", { className: "gallery-collections", "aria-label": "Filter photo collections", children: ["All photographs", ...galleryCollections].map((name) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: collection === name ? "active" : "", onClick: () => setCollection(name), children: name }, name)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { className: "gallery-edit-note", children: [
-        "Only your supplied photographs appear here. Add images and captions in ",
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("code", { children: "src/hopeverseConfig.ts" }),
-        "."
-      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "photo-wall", children: hopePhotos.filter((photo) => collection === "All photographs" || photo.collection === collection).map((photo, index) => {
         const available = photo.imageProvided && !failedIds.includes(photo.id);
         return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("figure", { className: `gallery-frame frame-${index % 5}`, children: [
@@ -35981,8 +35970,6 @@ i love you. here's to you, to us, and to all the stories we haven't made yet.`,
     const [openingId, setOpeningId] = (0, import_react24.useState)(null);
     const [selectedLetter, setSelectedLetter] = (0, import_react24.useState)(null);
     const [showFinal, setShowFinal] = (0, import_react24.useState)(false);
-    const [soundOn, setSoundOn] = (0, import_react24.useState)(false);
-    const audioContext = (0, import_react24.useRef)(null);
     const moodFilters = ["all", ...new Set(letters.map((letter) => letter.mood)), "favourites"];
     const moodNames = { all: "All letters", happy: "Happy", comfort: "Comfort", romantic: "Romantic", funny: "Funny", favourites: "Favourites" };
     const visibleLetters = letters.filter((letter) => {
@@ -35992,29 +35979,6 @@ i love you. here's to you, to us, and to all the stories we haven't made yet.`,
     });
     const openedCount = letters.filter((letter) => openedIds.includes(letter.id)).length;
     const allLettersOpened = openedCount === letters.length;
-    (0, import_react24.useEffect)(() => () => {
-      if (audioContext.current) void audioContext.current.close();
-    }, []);
-    function playPageSound() {
-      if (!soundOn || typeof window.AudioContext === "undefined") return;
-      const context = audioContext.current || (audioContext.current = new AudioContext());
-      if (context.state === "suspended") void context.resume();
-      const buffer = context.createBuffer(1, Math.floor(context.sampleRate * 0.24), context.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
-      const source = context.createBufferSource(), filterNode = context.createBiquadFilter(), gain = context.createGain();
-      source.buffer = buffer;
-      filterNode.type = "lowpass";
-      filterNode.frequency.value = 1200;
-      gain.gain.setValueAtTime(1e-4, context.currentTime);
-      gain.gain.linearRampToValueAtTime(0.025, context.currentTime + 0.035);
-      gain.gain.exponentialRampToValueAtTime(1e-4, context.currentTime + 0.23);
-      source.connect(filterNode);
-      filterNode.connect(gain);
-      gain.connect(context.destination);
-      source.start();
-      source.stop(context.currentTime + 0.24);
-    }
     function markOpened(id3) {
       setOpenedIds((current) => {
         if (current.includes(id3)) return current;
@@ -36027,7 +35991,6 @@ i love you. here's to you, to us, and to all the stories we haven't made yet.`,
       if (openingId !== null) return;
       setOpeningId(letter.id);
       markOpened(letter.id);
-      playPageSound();
       window.setTimeout(() => {
         setSelectedLetter(letter);
         setOpeningId(null);
@@ -36070,8 +36033,7 @@ i love you. here's to you, to us, and to all the stories we haven't made yet.`,
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "letter-actions", children: [
           /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { onClick: () => surprise(), children: "\u2726 Surprise me" }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { onClick: () => surprise(true), children: "\u2661 I needed this today" }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: soundOn ? "sound-on" : "", "aria-pressed": soundOn, onClick: () => setSoundOn((on) => !on), children: soundOn ? "\u266A Page sound on" : "\u266A Page sound off" })
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { onClick: () => surprise(true), children: "\u2661 I needed this today" })
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("nav", { className: "mood-filters", "aria-label": "Filter letters by mood", children: [
@@ -36094,10 +36056,7 @@ i love you. here's to you, to us, and to all the stories we haven't made yet.`,
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: `letter-favourite ${favouriteIds.includes(letter.id) ? "is-favourite" : ""}`, "aria-label": favouriteIds.includes(letter.id) ? "Remove favourite" : "Add favourite", "aria-pressed": favouriteIds.includes(letter.id), onClick: () => toggleFavourite(letter.id), children: favouriteIds.includes(letter.id) ? "\u2665" : "\u2661" })
       ] }, letter.id)) }),
       visibleLetters.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "no-letters", children: "No letters found. Try another mood or search." }),
-      allLettersOpened && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { className: "golden-envelope", onClick: () => {
-        playPageSound();
-        setShowFinal(true);
-      }, children: [
+      allLettersOpened && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { className: "golden-envelope", onClick: () => setShowFinal(true), children: [
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "\u2726 THE LAST ENVELOPE HAS APPEARED \u2726" }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: "ONE LAST THING, KHUSHI..." }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("small", { children: "Tap to open your hidden surprise" })

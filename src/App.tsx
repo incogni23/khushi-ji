@@ -337,7 +337,7 @@ function ObservatoryRoom() {
       <AnimatePresence>{wishMade&&<motion.p className="wish-made" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0}}>Your wish is among the stars. ✨</motion.p>}</AnimatePresence>
       <p className="wish-count">{wishes.length} {wishes.length===1?"wish":"wishes"} held gently here</p>
     </div>
-    <div className="observatory-tools"><section><p className="room-section-kicker">THE BUCKET LIST</p><Dreams/></section><section><p className="room-section-kicker">A LETTER TO YOUR FUTURE SELF</p><FutureLetter/></section></div>
+    <div className="observatory-tools"><section><p className="room-section-kicker">A LETTER TO YOUR FUTURE SELF</p><FutureLetter/></section></div>
   </div>;
 }
 
@@ -379,7 +379,6 @@ function PhotoGallery() {
     <nav className="gallery-collections" aria-label="Filter photo collections">
       {["All photographs",...galleryCollections].map(name=><button key={name} className={collection===name?"active":""} onClick={()=>setCollection(name)}>{name}</button>)}
     </nav>
-    <p className="gallery-edit-note">Only your supplied photographs appear here. Add images and captions in <code>src/hopeverseConfig.ts</code>.</p>
     <div className="photo-wall">{hopePhotos.filter(photo=>collection==="All photographs"||photo.collection===collection).map((photo,index)=>{
       const available=photo.imageProvided&&!failedIds.includes(photo.id);
       return <figure key={photo.id} className={`gallery-frame frame-${index%5}`}>
@@ -594,8 +593,6 @@ function LetterGarden() {
   const [openingId,setOpeningId]=useState<number|null>(null);
   const [selectedLetter,setSelectedLetter]=useState<HopeLetter|null>(null);
   const [showFinal,setShowFinal]=useState(false);
-  const [soundOn,setSoundOn]=useState(false);
-  const audioContext=useRef<AudioContext|null>(null);
   const moodFilters:LetterFilter[]=["all",...new Set(letters.map(letter=>letter.mood)),"favourites"];
   const moodNames:Record<LetterFilter,string>={all:"All letters",happy:"Happy",comfort:"Comfort",romantic:"Romantic",funny:"Funny",favourites:"Favourites"};
   const visibleLetters=letters.filter(letter=>{
@@ -606,19 +603,6 @@ function LetterGarden() {
   const openedCount=letters.filter(letter=>openedIds.includes(letter.id)).length;
   const allLettersOpened=openedCount===letters.length;
 
-  useEffect(()=>()=>{if(audioContext.current)void audioContext.current.close();},[]);
-
-  function playPageSound(){
-    if(!soundOn||typeof window.AudioContext==="undefined")return;
-    const context=audioContext.current||(audioContext.current=new AudioContext());
-    if(context.state==="suspended")void context.resume();
-    const buffer=context.createBuffer(1,Math.floor(context.sampleRate*.24),context.sampleRate);
-    const data=buffer.getChannelData(0);
-    for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);
-    const source=context.createBufferSource(),filterNode=context.createBiquadFilter(),gain=context.createGain();
-    source.buffer=buffer;filterNode.type="lowpass";filterNode.frequency.value=1200;gain.gain.setValueAtTime(.0001,context.currentTime);gain.gain.linearRampToValueAtTime(.025,context.currentTime+.035);gain.gain.exponentialRampToValueAtTime(.0001,context.currentTime+.23);
-    source.connect(filterNode);filterNode.connect(gain);gain.connect(context.destination);source.start();source.stop(context.currentTime+.24);
-  }
   function markOpened(id:number){
     setOpenedIds(current=>{
       if(current.includes(id))return current;
@@ -627,7 +611,7 @@ function LetterGarden() {
   }
   function openLetter(letter:HopeLetter){
     if(openingId!==null)return;
-    setOpeningId(letter.id);markOpened(letter.id);playPageSound();
+    setOpeningId(letter.id);markOpened(letter.id);
     window.setTimeout(()=>{setSelectedLetter(letter);setOpeningId(null);},480);
   }
   function toggleFavourite(id:number){
@@ -652,7 +636,6 @@ function LetterGarden() {
       <div className="letter-actions">
         <button onClick={()=>surprise()}>✦ Surprise me</button>
         <button onClick={()=>surprise(true)}>♡ I needed this today</button>
-        <button className={soundOn?"sound-on":""} aria-pressed={soundOn} onClick={()=>setSoundOn(on=>!on)}>{soundOn?"♪ Page sound on":"♪ Page sound off"}</button>
       </div>
     </div>
     <nav className="mood-filters" aria-label="Filter letters by mood">
@@ -673,7 +656,7 @@ function LetterGarden() {
       </article>)}
     </div>
     {visibleLetters.length===0&&<p className="no-letters">No letters found. Try another mood or search.</p>}
-    {allLettersOpened&&<button className="golden-envelope" onClick={()=>{playPageSound();setShowFinal(true)}}><span>✦ THE LAST ENVELOPE HAS APPEARED ✦</span><strong>ONE LAST THING, KHUSHI...</strong><small>Tap to open your hidden surprise</small></button>}
+    {allLettersOpened&&<button className="golden-envelope" onClick={()=>setShowFinal(true)}><span>✦ THE LAST ENVELOPE HAS APPEARED ✦</span><strong>ONE LAST THING, KHUSHI...</strong><small>Tap to open your hidden surprise</small></button>}
     {selectedLetter&&<div className={`letter-overlay mood-${selectedLetter.mood}`}>
       <button className="return-to-garden" onClick={()=>setSelectedLetter(null)}>← Return to the garden</button>
       <article className="letter-paper">
