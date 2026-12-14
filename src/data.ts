@@ -1,0 +1,34 @@
+export const identity = { fullName:"Khushi Anand", nickname:"Hope", websiteName:"The Hopeverse", birthdayGreeting:"Happy 27th Birthday, Khushi!" };
+export const personalWishes = ["Take another beautiful train journey","See Paris with your own eyes","Marry the love of your life"];
+export const experiences = [
+["The Birthday Crown","A royal welcome","crown"],["The Story of Khushi","Her 27 chapters","book"],["The Memory Gallery","Photographs of Hope","camera"],["The Princess Portrait","Your royal frame","frame"],["26 Beautiful Years","Her life timeline","timeline"],["Welcome to 27","Begin the new chapter","sparkles"],["Open When You're Happy","A little joy","sun"],["Open When You're Sad","A warm page","heart"],["Open When You Miss Me","A note across miles","moon"],["Open When You Need a Hug","The warmest hug","hug"],["Open When You Doubt Yourself","Proof of magic","star"],["Open When You Can't Sleep","For restless nights","cloud"],["Open When You Need Motivation","One brave step","flame"],["The Compliment Jar","Catch some kindness","jar"],["How Well Do You Know Hope?","A personal quiz","quiz"],["The Birthday Quiz","Lucky questions","gift"],["Catch the Hearts","Catch 20 hearts","hearts"],["Memory Match","Find every pair","cards"],["Spin the Birthday Wheel","Spin for a surprise","wheel"],["The Fortune Teller","See what 27 holds","crystal"],["The Dream Bucket List","Things to become","dream"],["The Playlist for Hope","Songs for the story","music"],["27 Reasons You're Special","One for every year","list"],["The Virtual Flower Garden","Make beauty bloom","flower"],["A Letter to Your Future Self","A note to 30","letter"],["The Secret Treasure Chest","Solve to open","chest"],["The Grand Birthday Finale","Your royal ballroom","ballroom"],
+] as const;
+export const chapters = [
+["Where It All Began","Varanasi, Uttar Pradesh","Every beautiful story has a beginning. Yours began in a city where history lives in every street, where mornings are golden and every corner has a story to tell."],
+["A Love Story Before Hers","An ancestral childhood","Her parents' love story was not accepted by their families. During her earliest years, Khushi stayed at her Nana Ji's home. This chapter remembers those beginnings with tenderness, not tragedy."],
+["The Little Girl in the Mountains","Mussoorie","Somewhere among the mountains, a little girl began discovering the world beyond home."],
+["The Convent Years","Convent of Jesus and Mary","Classrooms, notebooks, friendships and the quiet rituals of growing up filled a vintage scrapbook of its own."],
+["The Delhi University Diaries","Delhi University","Good friends, new independence and the particular magic of Delhi's streets turned a college chapter into a life chapter."],
+["The First Heart Story","An early chapter","Her first relationship was with an older man—an early romantic experience and a chapter of growing up."],
+["The Many Plot Twists","Romance, cinema, chaos","Because apparently, one love story was never enough."],
+["The Jamia Chapter","Master's in Political Science","Jamia Millia Islamia became a chapter of ideas, research, argument and academic becoming."],
+["The Researcher","An international research internship","Historical maps, research notes and a wider view of the world opened another archive of possibility."],
+["The Art of Being Hope","Art, history & beautiful things","From paintings to the past, the things that catch Hope's eye reveal the way she understands the world."],
+["The Unwritten Page 11","A space for a real memory","This page is ready for a real memory, friendship, achievement, trip, or funny incident. Add Khushi's story here."],
+["The Unwritten Page 12","A space for a real memory","This page is ready for a real memory, friendship, achievement, trip, or funny incident. Add Khushi's story here."],
+["The Unwritten Page 13","A space for a real memory","This page is ready for a real memory, friendship, achievement, trip, or funny incident. Add Khushi's story here."],
+["The Unwritten Page 14","A space for a real memory","This page is ready for a real memory, friendship, achievement, trip, or funny incident. Add Khushi's story here."],
+["The Unwritten Page 15","A space for a real memory","This page is ready for a real memory, friendship, achievement, trip, or funny incident. Add Khushi's story here."],
+["The Unwritten Page 16","A space for a real memory","This page is ready for a real memory, friendship, achievement, trip, or funny incident. Add Khushi's story here."],
+["The Unwritten Page 17","A space for a real memory","This page is ready for a real memory, friendship, achievement, trip, or funny incident. Add Khushi's story here."],
+["The Unwritten Page 18","A space for a real memory","This page is ready for a real memory, friendship, achievement, trip, or funny incident. Add Khushi's story here."],
+["The Unwritten Page 19","A space for a real memory","This page is ready for a real memory, friendship, achievement, trip, or funny incident. Add Khushi's story here."],
+["The Unwritten Page 20","A space for a real memory","This page is ready for a real memory, friendship, achievement, trip, or funny incident. Add Khushi's story here."],
+["The Unwritten Page 21","A space for a real memory","This page is ready for a real memory, friendship, achievement, trip, or funny incident. Add Khushi's story here."],
+["The Unwritten Page 22","A space for a real memory","This page is ready for a real memory, friendship, achievement, trip, or funny incident. Add Khushi's story here."],
+["The Unwritten Page 23","A space for a real memory","This page is ready for a real memory, friendship, achievement, trip, or funny incident. Add Khushi's story here."],
+["The Unwritten Page 24","A space for a real memory","This page is ready for a real memory, friendship, achievement, trip, or funny incident. Add Khushi's story here."],
+["The Unwritten Page 25","A space for a real memory","This page is ready for a real memory, friendship, achievement, trip, or funny incident. Add Khushi's story here."],
+["The Unwritten Page 26","A space for a real memory","This page is ready for a real memory, friendship, achievement, trip, or funny incident. Add Khushi's story here."],
+["The Best Is Yet to Come","Chapter 27 · The beginning of what comes next","26 years of becoming. 26 years of learning. 26 years of memories, people, places, heartbreaks, laughter, unexpected beginnings and little victories.\n\nAnd now, Hope, you're entering your 27th year.\n\nYou don't have to have everything figured out. You don't have to know where every road leads. You just have to keep being you.\n\nMay the next chapter bring you beautiful adventures, meaningful love, incredible friendships, good food, wonderful art, new discoveries and a thousand reasons to smile.\n\nYour story is far from over. And darling, the best chapters are still unwritten."],
+] as const;
