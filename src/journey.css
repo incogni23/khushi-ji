@@ -262,7 +262,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .gallery-collections { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 18px auto; }
 .gallery-collections button { border: 1px solid #e8c78666; border-radius: 30px; padding: 9px 12px; background: #17112666; color: #eadce4; font-size: 9px; }
 .gallery-collections button.active,.gallery-collections button:hover { border-color: #f4d38d; background: #f4d38d; color: #39233c; }
-.gallery-edit-note { margin: 16px auto; font-size: 10px; }
 .photo-wall { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); grid-auto-rows: 132px; gap: 13px; margin-top: 24px; padding: clamp(18px,3vw,40px); border-top: 14px solid #e8dcc4; background: repeating-linear-gradient(45deg,#e8d3a20a 0 1px,transparent 1px 28px),repeating-linear-gradient(-45deg,#e8d3a20a 0 1px,transparent 1px 28px),linear-gradient(#1f3529,#17291f); box-shadow: inset 0 10px 30px #0006; }
 .gallery-frame { position: relative; min-width: 0; margin: 0; padding: 8px; border: 1px solid #dab671; background: #f8f0df; box-shadow: 0 6px 18px #07071366; transform: rotate(var(--frame-angle,0deg)); transition: transform .25s,box-shadow .25s; }
 .gallery-frame:hover { z-index: 1; transform: rotate(0) scale(1.035); box-shadow: 0 12px 26px #08061399; }
