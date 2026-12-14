@@ -77,11 +77,14 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .scroll-kicker { color: #8d5f55; font-size: 8px; letter-spacing: .2em; }
 .password-scroll h1 { margin: 15px 0; font: 500 clamp(30px,5vw,41px)/1.02 "Playfair Display",serif; letter-spacing: .04em; }
 .password-scroll>p:not(.scroll-kicker):not(.password-error-message) { font: 19px/1.35 "Cormorant Garamond",serif; }
-.password-scroll .scroll-secret { color: #8f4e63; font-style: italic; }
+.clue-counter { margin: 22px 0 8px; color: #8d5f55; font-size: 8px; letter-spacing: .18em; }
+.clue-text { display: grid; place-items: center; min-height: 72px; margin: 0; padding: 14px; border: 1px solid #986d6540; background: #fff8e9; color: #4a2f42; font: 19px/1.25 "Cormorant Garamond",serif; }
+.clue-navigation { display: flex; justify-content: space-between; min-height: 28px; margin-top: 9px; }
+.clue-navigation button { border: 0; background: transparent; color: #805065; font-size: 8px; letter-spacing: .1em; }
+.clue-navigation span { margin-left: auto; color: #8d5f55; font-size: 8px; letter-spacing: .1em; }
 .password-scroll label { display: block; margin: 23px 0 8px; font-size: 9px; letter-spacing: .18em; }
 .password-field { display: flex; border-bottom: 1px solid #986d65; }
-.password-field input { width: 100%; min-width: 0; border: 0; background: #fff9ec88; color: #3a2a3b; padding: 12px; text-align: center; letter-spacing: .18em; }
-.password-reveal { border: 0; background: transparent; color: #805065; font-size: 9px; }
+.password-field input { width: 100%; min-width: 0; border: 0; background: #fff9ec88; color: #3a2a3b; padding: 12px; text-align: center; letter-spacing: .04em; }
 .scroll-submit { margin-top: 22px; }
 .scroll-flower { position: absolute; color: #a76e81; font-size: 27px; }
 .flower-top { top: 30px; right: 35px; }
@@ -167,24 +170,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .room-library .letter-paper { background-color: #fff5e3; }
 .room-library .letter-grid { grid-template-columns: repeat(auto-fit,minmax(min(150px,100%),1fr)); gap: 22px 14px; padding: 26px 14px 30px; border-radius: 8px; background: repeating-linear-gradient(90deg,rgba(232,211,162,.04) 0 1px,transparent 1px 28px),linear-gradient(180deg,#160a06,#24120b); box-shadow: inset 0 0 0 1px #e8d3a233,0 12px 30px #08061366; }
 .room-library .envelope-card { padding-bottom: 10px; border-bottom: 10px solid #7a4428; box-shadow: 0 7px 10px #08061377; }
-
-.music-room-content { display: grid; justify-items: center; }
-.gramophone { position: relative; width: 195px; height: 165px; margin: 4px auto 18px; }
-.gramophone-horn { position: absolute; top: 0; left: 17px; width: 97px; height: 83px; background: linear-gradient(135deg,#efcf8b,#8d5a39); clip-path: polygon(0 0,100% 36%,90% 100%,12% 72%); filter: drop-shadow(0 6px 6px #0005); transform: rotate(-18deg); }
-.record { position: absolute; right: 0; top: 44px; width: 100px; height: 100px; border: 6px solid #bd8f59; border-radius: 50%; background: repeating-radial-gradient(circle,#161421 0 3px,#342c3a 4px 5px); box-shadow: 0 0 20px #e9c98844; animation: record-turn 8s linear infinite paused; }
-.room-music:has(.song-play[aria-pressed="true"]) .record { animation-play-state: running; }
-.record i { position: absolute; left: 50%; top: 50%; width: 15px; height: 15px; border-radius: 50%; background: #d39068; transform: translate(-50%,-50%); }
-.gramophone-base { position: absolute; left: 16px; right: 5px; bottom: 0; height: 43px; border-radius: 7px 7px 14px 14px; background: linear-gradient(#c68f58,#7b4b37); box-shadow: 0 12px 18px #0005; }
-@keyframes record-turn { to { transform: rotate(360deg); } }
-.room-quote { margin: 0 auto 28px; color: #f2d9e3; text-align: center; font: italic 22px "Cormorant Garamond",serif; }
-.song-player { position: relative; display: grid; grid-template-columns: 90px minmax(0,1fr) 48px; align-items: center; gap: 16px; width: min(650px,100%); padding: 19px; border: 1px solid #f0cb874f; background: #120f21a8; }
-.song-cover { display: grid; place-items: center; width: 90px; aspect-ratio: 1; overflow: hidden; background: linear-gradient(145deg,#7c496e,#392a48); color: #f4d58c; font-size: 34px; }
-.song-cover img { width: 100%; height: 100%; object-fit: cover; }
-.song-details small { color: #d5b886; font-size: 8px; letter-spacing: .13em; }
-.song-details h2 { margin: 7px 0 2px; color: #fff4e8; font: 500 20px "Playfair Display",serif; }
-.song-details p { margin: 0; color: #cbb8cc; font: 16px "Cormorant Garamond",serif; }
-.song-play { grid-column: 3; grid-row: 1; width: 42px; height: 42px; border: 1px solid var(--gold); border-radius: 50%; background: #f0cb87; color: #2b1930; }
-.song-empty { grid-column: 1 / -1; margin: 0; color: #d3bfd1; font: 14px "Cormorant Garamond",serif; text-align: center; }
 
 .game-orbit { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-bottom: 28px; }
 .game-orbit-item { display: grid; justify-items: center; gap: 8px; width: 120px; border: 0; background: transparent; color: #e8d7e6; text-align: center; }
@@ -325,7 +310,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .finale-stage h1 { margin: 8px 0; color: #fff1d5; font: 500 clamp(38px,6vw,66px)/1.05 "Playfair Display",serif; text-shadow: 0 0 33px #efadce66; }
 .finale-stage h1 em { color: #f2bfd0; font-style: normal; }
 .finale-dedication { color: #f0deea; font: clamp(20px,3vw,27px)/1.45 "Cormorant Garamond",serif; }
-.finale-stage .song-player { margin: 10px auto 23px; text-align: left; }
 .revisit-button { margin-top: 9px; }
 .fireworks { position: absolute; inset: 0; pointer-events: none; }
 .fireworks i { position: absolute; top: 19%; left: 14%; width: 5px; height: 5px; border-radius: 50%; box-shadow: 0 0 0 0 #f4d581aa; animation: firework 2.5s ease-out infinite; }
@@ -384,17 +368,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
   .game-orbit-item small { font-size: 12px; }
   .wish-input-row { flex-direction: column; gap: 8px; border: 0; }
   .wish-input-row button { min-height: 40px; }
-  .song-player { grid-template-columns: 64px minmax(0,1fr) 40px; gap: 10px; padding: 12px; }
-  .song-cover { width: 64px; }
-  .song-details h2 { font-size: 16px; }
-  .song-details p { font-size: 13px; }
-  .song-play { width: 36px; height: 36px; }
   .gallery-heading h2 { font-size: 29px; }
   .photo-museum { width: 97%; padding: 18px 12px; }
   .photo-wall { grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: 115px; gap: 8px; }
   .photo-lightbox { grid-template-columns: 34px minmax(0,1fr) 34px; }
   .lightbox-arrow { width: 31px; height: 31px; font-size: 17px; }
-  .finale-stage .song-player { width: 100%; }
 }
 .journey-motion-reduced *, .journey-motion-reduced *:before, .journey-motion-reduced *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 @media (prefers-reduced-motion: reduce) {

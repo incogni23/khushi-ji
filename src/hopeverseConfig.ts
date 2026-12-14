@@ -1,6 +1,15 @@
 export const passwordConfig = {
-  secret: "hope27",
+  secret: "made for brettlee",
 };
+
+export const passwordClues = [
+  "Something you are not, but have owned for a while",
+  "You would love to meet her / him / them",
+  "So stupid hahahhaha",
+  "I'm running out of questions",
+  "Your other name",
+  "Arey bhai, your Twitter handle",
+] as const;
 
 export const backgroundMusic = {
   youtubeVideoId: "Oa5-jI4N6SM",
@@ -26,6 +35,14 @@ export const hopePhotos = [
   { id: 8, src: "/images/hope/khushi-08.jpg", imageProvided: true, collection: galleryCollections[3], caption: "A little mischief", note: "" },
   { id: 9, src: "/images/hope/khushi-09.jpg", imageProvided: true, collection: galleryCollections[4], caption: "Quiet confidence", note: "" },
   { id: 10, src: "/images/hope/khushi-10.jpg", imageProvided: true, collection: galleryCollections[4], caption: "Her story, her way", note: "" },
+  { id: 11, src: "/images/WhatsApp%20Image%202026-12-14%20at%2019.18.22.jpeg", imageProvided: true, collection: galleryCollections[0], caption: "A sunlit smile, up close", note: "" },
+  { id: 12, src: "/images/WhatsApp%20Image%202026-12-14%20at%2019.18.22%20%281%29.jpeg", imageProvided: true, collection: galleryCollections[0], caption: "A little sunshine outside", note: "" },
+  { id: 13, src: "/images/IMG_1356.jpg", imageProvided: true, collection: galleryCollections[0], caption: "A smile that steals the frame", note: "" },
+  { id: 14, src: "/images/IMG_1357.jpg", imageProvided: true, collection: galleryCollections[0], caption: "A little festive sparkle", note: "" },
+  { id: 15, src: "/images/IMG_1358.jpg", imageProvided: true, collection: galleryCollections[0], caption: "Golden light and a grin", note: "" },
+  { id: 16, src: "/images/IMG_1359.jpg", imageProvided: true, collection: galleryCollections[2], caption: "Little-you, full of joy", note: "" },
+  { id: 17, src: "/images/IMG_1360.jpg", imageProvided: true, collection: galleryCollections[2], caption: "A tiny star in the making", note: "" },
+  { id: 18, src: "/images/IMG_1361.jpg", imageProvided: true, collection: galleryCollections[0], caption: "A quiet, graceful moment", note: "" },
 ];
 
 export const reasonsToCelebrate = [

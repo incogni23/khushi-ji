@@ -35002,8 +35002,16 @@
 
   // src/hopeverseConfig.ts
   var passwordConfig = {
-    secret: "hope27"
+    secret: "made for brettlee"
   };
+  var passwordClues = [
+    "Something you are not, but have owned for a while",
+    "You would love to meet her / him / them",
+    "So stupid hahahhaha",
+    "I'm running out of questions",
+    "Your other name",
+    "Arey bhai, your Twitter handle"
+  ];
   var backgroundMusic = {
     youtubeVideoId: "Oa5-jI4N6SM",
     title: "The Hopeverse Soundtrack"
@@ -35025,7 +35033,15 @@
     { id: 7, src: "/images/hope/khushi-07.jpg", imageProvided: true, collection: galleryCollections[3], caption: "A candid moment", note: "" },
     { id: 8, src: "/images/hope/khushi-08.jpg", imageProvided: true, collection: galleryCollections[3], caption: "A little mischief", note: "" },
     { id: 9, src: "/images/hope/khushi-09.jpg", imageProvided: true, collection: galleryCollections[4], caption: "Quiet confidence", note: "" },
-    { id: 10, src: "/images/hope/khushi-10.jpg", imageProvided: true, collection: galleryCollections[4], caption: "Her story, her way", note: "" }
+    { id: 10, src: "/images/hope/khushi-10.jpg", imageProvided: true, collection: galleryCollections[4], caption: "Her story, her way", note: "" },
+    { id: 11, src: "/images/WhatsApp%20Image%202026-12-14%20at%2019.18.22.jpeg", imageProvided: true, collection: galleryCollections[0], caption: "A sunlit smile, up close", note: "" },
+    { id: 12, src: "/images/WhatsApp%20Image%202026-12-14%20at%2019.18.22%20%281%29.jpeg", imageProvided: true, collection: galleryCollections[0], caption: "A little sunshine outside", note: "" },
+    { id: 13, src: "/images/IMG_1356.jpg", imageProvided: true, collection: galleryCollections[0], caption: "A smile that steals the frame", note: "" },
+    { id: 14, src: "/images/IMG_1357.jpg", imageProvided: true, collection: galleryCollections[0], caption: "A little festive sparkle", note: "" },
+    { id: 15, src: "/images/IMG_1358.jpg", imageProvided: true, collection: galleryCollections[0], caption: "Golden light and a grin", note: "" },
+    { id: 16, src: "/images/IMG_1359.jpg", imageProvided: true, collection: galleryCollections[2], caption: "Little-you, full of joy", note: "" },
+    { id: 17, src: "/images/IMG_1360.jpg", imageProvided: true, collection: galleryCollections[2], caption: "A tiny star in the making", note: "" },
+    { id: 18, src: "/images/IMG_1361.jpg", imageProvided: true, collection: galleryCollections[0], caption: "A quiet, graceful moment", note: "" }
   ];
   var reasonsToCelebrate = [
     "You bring warmth into a room just by being yourself.",
@@ -35076,6 +35092,7 @@
 
   // src/App.tsx
   var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
+  var normalizeGuess = (value) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
   var Crown = () => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "glyph", children: "\u265B" });
   var Camera = () => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "glyph", children: "\u25C9" });
   var Gift = () => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "glyph", children: "\u2667" });
@@ -35096,8 +35113,8 @@
     const [scene, setScene] = (0, import_react24.useState)("sky");
     const [activeRoom, setActiveRoom] = (0, import_react24.useState)(null);
     const [password, setPassword] = (0, import_react24.useState)("");
-    const [passwordVisible, setPasswordVisible] = (0, import_react24.useState)(false);
     const [passwordError, setPasswordError] = (0, import_react24.useState)(false);
+    const [clueIndex, setClueIndex] = (0, import_react24.useState)(0);
     const [motionOn, setMotionOn] = (0, import_react24.useState)(true);
     const [backgroundMusicOn, setBackgroundMusicOn] = (0, import_react24.useState)(false);
     const [exploredRooms, setExploredRooms] = (0, import_react24.useState)(() => readStoredArray("hopeverse-rooms-explored"));
@@ -35117,20 +35134,23 @@
       const timer = window.setTimeout(() => setScene("castle"), motionOn ? 2200 : 0);
       return () => window.clearTimeout(timer);
     }, [scene, motionOn]);
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("main", { className: `journey-app ${motionOn ? "journey-motion-on" : "journey-motion-reduced"} min-h-screen`, children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("main", { className: `journey-app ${motionOn ? "journey-motion-on" : "journey-motion-reduced"} ${backgroundMusicOn ? "music-on" : ""} min-h-screen`, children: [
       (scene === "sky" || scene === "password" || scene === "welcome") && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "journey-watermark", "aria-label": "Hopeverse", children: "Hopeverse" }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(BackgroundMusic, { enabled: backgroundMusicOn, onToggle: () => setBackgroundMusicOn((enabled) => !enabled) }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Stars, {}),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(AnimatePresence, { mode: "wait", initial: false, children: [
         scene === "sky" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(motion.div, { className: "journey-scene-wrap", initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { y: "-100vh", scale: 1.2, opacity: 0, transition: { duration } }, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(SkyScene, { motionOn, onBegin: () => {
+          setPassword("");
+          setPasswordError(false);
+          setClueIndex(0);
           setBackgroundMusicOn(true);
           setScene("password");
         } }) }, "sky"),
-        scene === "password" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(motion.div, { className: "journey-scene-wrap", initial: { y: "100vh", opacity: 0 }, animate: { y: 0, opacity: 1, transition: { duration } }, exit: { y: "-28vh", scale: 0.9, opacity: 0, transition: { duration: 0.55 } }, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(PasswordGate, { value: password, visible: passwordVisible, error: passwordError, onChange: (value) => {
+        scene === "password" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(motion.div, { className: "journey-scene-wrap", initial: { y: "100vh", opacity: 0 }, animate: { y: 0, opacity: 1, transition: { duration } }, exit: { y: "-28vh", scale: 0.9, opacity: 0, transition: { duration: 0.55 } }, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(PasswordGate, { value: password, error: passwordError, clueIndex, onChange: (value) => {
           setPassword(value);
           setPasswordError(false);
-        }, onToggleVisible: () => setPasswordVisible((value) => !value), onSubmit: () => {
-          if (password === passwordConfig.secret) {
+        }, onPreviousClue: () => setClueIndex((index) => Math.max(0, index - 1)), onNextClue: () => setClueIndex((index) => Math.min(passwordClues.length - 1, index + 1)), onSubmit: () => {
+          if (normalizeGuess(password) === normalizeGuess(passwordConfig.secret)) {
             setPasswordError(false);
             setScene("welcome");
           } else setPasswordError(true);
@@ -35140,12 +35160,12 @@
         scene === "castle" && activeRoom !== null && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(motion.div, { className: "journey-scene-wrap", initial: { x: "100vw", opacity: 0 }, animate: { x: 0, opacity: 1, transition: { duration: 0.65 } }, exit: { x: "-100vw", opacity: 0, transition: { duration: 0.5 } }, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(CastleRoom, { room: activeRoom, onBack: () => setActiveRoom(null), onGarden: () => {
           setActiveRoom(null);
           setScene("garden");
-        }, backgroundMusicOn, onToggleBackgroundMusic: () => setBackgroundMusicOn((enabled) => !enabled) }) }, `room-${activeRoom}`),
+        } }) }, `room-${activeRoom}`),
         scene === "garden" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(motion.div, { className: "journey-scene-wrap", initial: { x: "100vw", opacity: 0 }, animate: { x: 0, opacity: 1, transition: { duration } }, exit: { x: "-100vw", opacity: 0, transition: { duration: 0.6 } }, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(GardenScene, { onCastle: () => setScene("castle"), onFinale: () => setScene("finale"), motionOn, onMotion: () => setMotionOn((value) => !value) }) }, "garden"),
         scene === "finale" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(motion.div, { className: "journey-scene-wrap", initial: { scale: 1.25, opacity: 0 }, animate: { scale: 1, opacity: 1, transition: { duration } }, exit: { scale: 0.8, opacity: 0, transition: { duration: 0.5 } }, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(BirthdayFinale, { onGarden: () => setScene("garden"), onRevisit: () => {
           setActiveRoom(null);
           setScene("sky");
-        }, backgroundMusicOn, onToggleBackgroundMusic: () => setBackgroundMusicOn((enabled) => !enabled) }) }, "finale")
+        } }) }, "finale")
       ] })
     ] });
   }
@@ -35220,7 +35240,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("path", { d: "M0 266h420", stroke: "#e2bb8a", strokeWidth: "4" })
     ] });
   }
-  function PasswordGate({ value, visible, error, onChange, onToggleVisible, onSubmit }) {
+  function PasswordGate({ value, error, clueIndex, onChange, onPreviousClue, onNextClue, onSubmit }) {
     return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "journey-scene password-scene", children: [
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gate-background", children: [
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(CastleSilhouette, {}),
@@ -35231,22 +35251,29 @@
         onSubmit();
       }, animate: error ? { x: [0, -12, 12, -9, 9, 0] } : { x: 0 }, transition: { duration: 0.38 }, children: [
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "scroll-flower flower-top", children: "\u2767" }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "scroll-kicker", children: "A MESSAGE FROM THE CASTLE KEEP" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "scroll-kicker", children: "A LITTLE GUESSING GAME" }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("h1", { children: [
-          "HALT, DEAR",
+          "CAN YOU GUESS",
           /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("br", {}),
-          "TRAVELLER!"
+          "THE PHRASE?"
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: "Not everyone can enter this kingdom. Only those who know the secret may pass." }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "scroll-secret", children: "A little secret is required to enter the castle." }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("label", { htmlFor: "hope-password", children: "THE SECRET WORD" }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "password-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { id: "hope-password", autoComplete: "off", type: visible ? "text" : "password", value, onChange: (event) => onChange(event.target.value), "aria-invalid": error, "aria-describedby": error ? "password-error" : void 0 }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "password-reveal", onClick: onToggleVisible, "aria-label": visible ? "Hide password" : "Show password", children: visible ? "HIDE" : "REVEAL" })
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: "Six clues. One answer. Solve it to enter the kingdom." }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "clue-counter", children: [
+          "CLUE ",
+          clueIndex + 1,
+          " OF ",
+          passwordClues.length
         ] }),
-        error && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { id: "password-error", className: "password-error-message", role: "alert", children: "That secret didn't open the gate. Try another, dear traveller." }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(AnimatePresence, { mode: "wait", initial: false, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(motion.p, { className: "clue-text", initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -8 }, transition: { duration: 0.2 }, children: passwordClues[clueIndex] }, clueIndex) }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("nav", { className: "clue-navigation", "aria-label": "Guessing game clues", children: [
+          clueIndex > 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", onClick: onPreviousClue, children: "\u2190 PREVIOUS" }),
+          clueIndex < passwordClues.length - 1 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", onClick: onNextClue, children: "NEXT CLUE \u2192" }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "ALL CLUES REVEALED" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("label", { htmlFor: "hope-password", children: "YOUR GUESS" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "password-field", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { id: "hope-password", autoComplete: "off", autoCapitalize: "none", spellCheck: false, type: "text", placeholder: "Type your guess...", value, onChange: (event) => onChange(event.target.value), "aria-invalid": error, "aria-describedby": error ? "password-error" : void 0 }) }),
+        error && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { id: "password-error", className: "password-error-message", role: "alert", children: "Not quite. Look over the clues and try again." }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { className: "journey-button scroll-submit", type: "submit", children: [
-          "UNLOCK THE GATE ",
+          "CHECK YOUR GUESS ",
           /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "\u2726" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "scroll-flower flower-bottom", children: "\u2767" })
@@ -35289,7 +35316,6 @@
   }
   var castleRooms = [
     { id: "library", name: "Royal Library", subtitle: "Five letters, chosen for you", icon: "\u2709" },
-    { id: "music", name: "Music Room", subtitle: "A song for Hope", icon: "\u266B" },
     { id: "games", name: "Game Room", subtitle: "Play a little, win a wish", icon: "\u2727" },
     { id: "treasure", name: "Treasure Room", subtitle: "27 reasons to celebrate you", icon: "\u2726" },
     { id: "observatory", name: "Observatory", subtitle: "Wishes for the future", icon: "\u263E" }
@@ -35347,7 +35373,7 @@
       ] })
     ] });
   }
-  function CastleRoom({ room, onBack, onGarden, backgroundMusicOn, onToggleBackgroundMusic }) {
+  function CastleRoom({ room, onBack, onGarden }) {
     const details = castleRooms.find((item) => item.id === room) ?? castleRooms[0];
     return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: `journey-scene room-scene room-${room}`, children: [
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("header", { className: "room-nav", children: [
@@ -35363,7 +35389,6 @@
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "room-content", children: [
         room === "library" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(LibraryRoom, {}),
-        room === "music" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(MusicRoom, { backgroundMusicOn, onToggleBackgroundMusic }),
         room === "games" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(GameRoom, {}),
         room === "treasure" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ReasonsRoom, {}),
         room === "observatory" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ObservatoryRoom, {})
@@ -35385,32 +35410,6 @@
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "room-intro", children: "Five little letters. Open them in any order, and keep the ones you need close." }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(LetterGarden, {})
-    ] });
-  }
-  function MusicRoom({ backgroundMusicOn, onToggleBackgroundMusic }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "music-room-content", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gramophone", "aria-hidden": "true", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "gramophone-horn" }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "record", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("i", {}) }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "gramophone-base" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "room-quote", children: "\u201CSome songs are just songs. Some become memories.\u201D" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(SoundtrackCard, { context: "MUSIC ROOM", backgroundMusicOn, onToggleBackgroundMusic })
-    ] });
-  }
-  function SoundtrackCard({ context, backgroundMusicOn, onToggleBackgroundMusic }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "song-player", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "song-cover", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "\u266B" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "song-details", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("small", { children: [
-          "THE HOPEVERSE \xB7 ",
-          context
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { children: backgroundMusic.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: "Your chosen soundtrack" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "song-play", onClick: onToggleBackgroundMusic, "aria-label": backgroundMusicOn ? "Pause background music" : "Play background music", "aria-pressed": backgroundMusicOn, children: backgroundMusicOn ? "\u2161" : "\u25B6" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "song-empty", children: backgroundMusicOn ? "Background music is enabled across the Hopeverse." : "Turn on the Hopeverse soundtrack whenever you like." })
     ] });
   }
   var miniGames = [
@@ -35643,7 +35642,7 @@
       ] })
     ] });
   }
-  function BirthdayFinale({ onGarden, onRevisit, backgroundMusicOn, onToggleBackgroundMusic }) {
+  function BirthdayFinale({ onGarden, onRevisit }) {
     const thronePhoto = hopePhotos[0];
     return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "journey-scene finale-scene", children: [
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "fireworks", "aria-hidden": "true", children: Array.from({ length: 5 }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("i", {}, i)) }),
@@ -35680,7 +35679,6 @@
           /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("br", {}),
           "To this little universe, forever its princess."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(SoundtrackCard, { context: "GRAND FINALE", backgroundMusicOn, onToggleBackgroundMusic }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { className: "journey-button revisit-button", onClick: onRevisit, children: [
           "REVISIT THE HOPEVERSE ",
           /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "\u21BB" })

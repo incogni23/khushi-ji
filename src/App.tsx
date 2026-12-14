@@ -7,12 +7,14 @@ import {
   galleryCollections,
   hopePhotos,
   hopeQuizQuestions,
+  passwordClues,
   passwordConfig,
   reasonsToCelebrate,
 } from "./hopeverseConfig";
 
 type Scene = "sky" | "password" | "welcome" | "castle" | "garden" | "finale";
-type RoomId = "library" | "music" | "games" | "treasure" | "observatory";
+type RoomId = "library" | "games" | "treasure" | "observatory";
+const normalizeGuess = (value:string) => value.toLowerCase().replace(/[^a-z0-9]/g,"");
 
 const Crown = () => <span className="glyph">♛</span>;
 const Camera = () => <span className="glyph">◉</span>;
@@ -40,8 +42,8 @@ function App() {
   const [scene,setScene]=useState<Scene>("sky");
   const [activeRoom,setActiveRoom]=useState<RoomId|null>(null);
   const [password,setPassword]=useState("");
-  const [passwordVisible,setPasswordVisible]=useState(false);
   const [passwordError,setPasswordError]=useState(false);
+  const [clueIndex,setClueIndex]=useState(0);
   const [motionOn,setMotionOn]=useState(true);
   const [backgroundMusicOn,setBackgroundMusicOn]=useState(false);
   const [exploredRooms,setExploredRooms]=useState<RoomId[]>(()=>readStoredArray<RoomId>("hopeverse-rooms-explored"));
@@ -63,16 +65,16 @@ function App() {
   },[scene,motionOn]);
 
   return (
-    <main className={`journey-app ${motionOn?"journey-motion-on":"journey-motion-reduced"} min-h-screen`}>
+    <main className={`journey-app ${motionOn?"journey-motion-on":"journey-motion-reduced"} ${backgroundMusicOn?"music-on":""} min-h-screen`}>
       {(scene==="sky"||scene==="password"||scene==="welcome")&&<div className="journey-watermark" aria-label="Hopeverse">Hopeverse</div>}
       <BackgroundMusic enabled={backgroundMusicOn} onToggle={()=>setBackgroundMusicOn(enabled=>!enabled)}/>
       <Stars />
       <AnimatePresence mode="wait" initial={false}>
         {scene==="sky"&&<motion.div key="sky" className="journey-scene-wrap" initial={{opacity:0}} animate={{opacity:1}} exit={{y:"-100vh",scale:1.2,opacity:0,transition:{duration}}}>
-          <SkyScene motionOn={motionOn} onBegin={()=>{setBackgroundMusicOn(true);setScene("password")}}/>
+          <SkyScene motionOn={motionOn} onBegin={()=>{setPassword("");setPasswordError(false);setClueIndex(0);setBackgroundMusicOn(true);setScene("password")}}/>
         </motion.div>}
         {scene==="password"&&<motion.div key="password" className="journey-scene-wrap" initial={{y:"100vh",opacity:0}} animate={{y:0,opacity:1,transition:{duration}}} exit={{y:"-28vh",scale:.9,opacity:0,transition:{duration:.55}}}>
-          <PasswordGate value={password} visible={passwordVisible} error={passwordError} onChange={value=>{setPassword(value);setPasswordError(false)}} onToggleVisible={()=>setPasswordVisible(value=>!value)} onSubmit={()=>{if(password===passwordConfig.secret){setPasswordError(false);setScene("welcome")}else setPasswordError(true)}}/>
+          <PasswordGate value={password} error={passwordError} clueIndex={clueIndex} onChange={value=>{setPassword(value);setPasswordError(false)}} onPreviousClue={()=>setClueIndex(index=>Math.max(0,index-1))} onNextClue={()=>setClueIndex(index=>Math.min(passwordClues.length-1,index+1))} onSubmit={()=>{if(normalizeGuess(password)===normalizeGuess(passwordConfig.secret)){setPasswordError(false);setScene("welcome")}else setPasswordError(true)}}/>
         </motion.div>}
         {scene==="welcome"&&<motion.div key="welcome" className="journey-scene-wrap" initial={{scale:.65,opacity:0,y:100}} animate={{scale:1,opacity:1,y:0,transition:{duration:.9}}} exit={{scale:1.5,opacity:0,transition:{duration:.65}}}>
           <WelcomeHome motionOn={motionOn} onEnter={()=>setScene("castle")}/>
@@ -81,13 +83,13 @@ function App() {
           <CastleScene motionOn={motionOn} exploredRooms={exploredRooms} onRoom={openRoom} onGarden={()=>setScene("garden")} onMotion={()=>setMotionOn(value=>!value)}/>
         </motion.div>}
         {scene==="castle"&&activeRoom!==null&&<motion.div key={`room-${activeRoom}`} className="journey-scene-wrap" initial={{x:"100vw",opacity:0}} animate={{x:0,opacity:1,transition:{duration:.65}}} exit={{x:"-100vw",opacity:0,transition:{duration:.5}}}>
-          <CastleRoom room={activeRoom} onBack={()=>setActiveRoom(null)} onGarden={()=>{setActiveRoom(null);setScene("garden")}} backgroundMusicOn={backgroundMusicOn} onToggleBackgroundMusic={()=>setBackgroundMusicOn(enabled=>!enabled)}/>
+          <CastleRoom room={activeRoom} onBack={()=>setActiveRoom(null)} onGarden={()=>{setActiveRoom(null);setScene("garden")}}/>
         </motion.div>}
         {scene==="garden"&&<motion.div key="garden" className="journey-scene-wrap" initial={{x:"100vw",opacity:0}} animate={{x:0,opacity:1,transition:{duration}}} exit={{x:"-100vw",opacity:0,transition:{duration:.6}}}>
           <GardenScene onCastle={()=>setScene("castle")} onFinale={()=>setScene("finale")} motionOn={motionOn} onMotion={()=>setMotionOn(value=>!value)}/>
         </motion.div>}
         {scene==="finale"&&<motion.div key="finale" className="journey-scene-wrap" initial={{scale:1.25,opacity:0}} animate={{scale:1,opacity:1,transition:{duration}}} exit={{scale:.8,opacity:0,transition:{duration:.5}}}>
-          <BirthdayFinale onGarden={()=>setScene("garden")} onRevisit={()=>{setActiveRoom(null);setScene("sky")}} backgroundMusicOn={backgroundMusicOn} onToggleBackgroundMusic={()=>setBackgroundMusicOn(enabled=>!enabled)}/>
+          <BirthdayFinale onGarden={()=>setScene("garden")} onRevisit={()=>{setActiveRoom(null);setScene("sky")}}/>
         </motion.div>}
       </AnimatePresence>
     </main>
@@ -168,22 +170,28 @@ function CastleSilhouette() {
   </svg>;
 }
 
-function PasswordGate({value,visible,error,onChange,onToggleVisible,onSubmit}:{value:string;visible:boolean;error:boolean;onChange:(value:string)=>void;onToggleVisible:()=>void;onSubmit:()=>void}) {
+function PasswordGate({value,error,clueIndex,onChange,onPreviousClue,onNextClue,onSubmit}:{value:string;error:boolean;clueIndex:number;onChange:(value:string)=>void;onPreviousClue:()=>void;onNextClue:()=>void;onSubmit:()=>void}) {
   return <section className="journey-scene password-scene">
     <div className="gate-background"><CastleSilhouette/><div className="gate-glow"/></div>
     <motion.form className={`password-scroll ${error?"password-error":""}`} onSubmit={event=>{event.preventDefault();onSubmit()}} animate={error?{x:[0,-12,12,-9,9,0]}:{x:0}} transition={{duration:.38}}>
       <span className="scroll-flower flower-top">❧</span>
-      <p className="scroll-kicker">A MESSAGE FROM THE CASTLE KEEP</p>
-      <h1>HALT, DEAR<br/>TRAVELLER!</h1>
-      <p>Not everyone can enter this kingdom. Only those who know the secret may pass.</p>
-      <p className="scroll-secret">A little secret is required to enter the castle.</p>
-      <label htmlFor="hope-password">THE SECRET WORD</label>
+      <p className="scroll-kicker">A LITTLE GUESSING GAME</p>
+      <h1>CAN YOU GUESS<br/>THE PHRASE?</h1>
+      <p>Six clues. One answer. Solve it to enter the kingdom.</p>
+      <div className="clue-counter">CLUE {clueIndex+1} OF {passwordClues.length}</div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.p key={clueIndex} className="clue-text" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:.2}}>{passwordClues[clueIndex]}</motion.p>
+      </AnimatePresence>
+      <nav className="clue-navigation" aria-label="Guessing game clues">
+        {clueIndex>0&&<button type="button" onClick={onPreviousClue}>← PREVIOUS</button>}
+        {clueIndex<passwordClues.length-1?<button type="button" onClick={onNextClue}>NEXT CLUE →</button>:<span>ALL CLUES REVEALED</span>}
+      </nav>
+      <label htmlFor="hope-password">YOUR GUESS</label>
       <div className="password-field">
-        <input id="hope-password" autoComplete="off" type={visible?"text":"password"} value={value} onChange={event=>onChange(event.target.value)} aria-invalid={error} aria-describedby={error?"password-error":undefined}/>
-        <button type="button" className="password-reveal" onClick={onToggleVisible} aria-label={visible?"Hide password":"Show password"}>{visible?"HIDE":"REVEAL"}</button>
+        <input id="hope-password" autoComplete="off" autoCapitalize="none" spellCheck={false} type="text" placeholder="Type your guess..." value={value} onChange={event=>onChange(event.target.value)} aria-invalid={error} aria-describedby={error?"password-error":undefined}/>
       </div>
-      {error&&<p id="password-error" className="password-error-message" role="alert">That secret didn't open the gate. Try another, dear traveller.</p>}
-      <button className="journey-button scroll-submit" type="submit">UNLOCK THE GATE <span>✦</span></button>
+      {error&&<p id="password-error" className="password-error-message" role="alert">Not quite. Look over the clues and try again.</p>}
+      <button className="journey-button scroll-submit" type="submit">CHECK YOUR GUESS <span>✦</span></button>
       <span className="scroll-flower flower-bottom">❧</span>
     </motion.form>
     <p className="gate-landscape-label">THE CASTLE IS JUST A LITTLE CLOSER NOW</p>
@@ -212,7 +220,6 @@ function WelcomeHome({onEnter,motionOn}:{onEnter:()=>void;motionOn:boolean}) {
 
 const castleRooms:{id:RoomId;name:string;subtitle:string;icon:string}[]=[
   {id:"library",name:"Royal Library",subtitle:"Five letters, chosen for you",icon:"✉"},
-  {id:"music",name:"Music Room",subtitle:"A song for Hope",icon:"♫"},
   {id:"games",name:"Game Room",subtitle:"Play a little, win a wish",icon:"✧"},
   {id:"treasure",name:"Treasure Room",subtitle:"27 reasons to celebrate you",icon:"✦"},
   {id:"observatory",name:"Observatory",subtitle:"Wishes for the future",icon:"☾"},
@@ -248,14 +255,13 @@ function CastleScene({motionOn,exploredRooms,onRoom,onGarden,onMotion}:{motionOn
   </section>;
 }
 
-function CastleRoom({room,onBack,onGarden,backgroundMusicOn,onToggleBackgroundMusic}:{room:RoomId;onBack:()=>void;onGarden:()=>void;backgroundMusicOn:boolean;onToggleBackgroundMusic:()=>void}) {
+function CastleRoom({room,onBack,onGarden}:{room:RoomId;onBack:()=>void;onGarden:()=>void}) {
   const details=castleRooms.find(item=>item.id===room)??castleRooms[0];
   return <section className={`journey-scene room-scene room-${room}`}>
     <header className="room-nav"><button onClick={onBack}>← Back to the castle</button><span>THE CASTLE OF HOPE</span><button onClick={onGarden}>Walk to the garden →</button></header>
     <div className="room-heading"><span>{details.icon}</span><p className="journey-kicker">A ROOM MADE FOR HOPE</p><h1>{details.name}</h1><p>{details.subtitle}</p></div>
     <div className="room-content">
       {room==="library"&&<LibraryRoom/>}
-      {room==="music"&&<MusicRoom backgroundMusicOn={backgroundMusicOn} onToggleBackgroundMusic={onToggleBackgroundMusic}/>}
       {room==="games"&&<GameRoom/>}
       {room==="treasure"&&<ReasonsRoom/>}
       {room==="observatory"&&<ObservatoryRoom/>}
@@ -266,23 +272,6 @@ function CastleRoom({room,onBack,onGarden,backgroundMusicOn,onToggleBackgroundMu
 
 function LibraryRoom() {
   return <div className="library-room"><div className="library-shelves" aria-hidden="true"><span>✦</span><span>❦</span><span>✧</span><span>✦</span><span>❧</span></div><p className="room-intro">Five little letters. Open them in any order, and keep the ones you need close.</p><LetterGarden/></div>;
-}
-
-function MusicRoom({backgroundMusicOn,onToggleBackgroundMusic}:{backgroundMusicOn:boolean;onToggleBackgroundMusic:()=>void}) {
-  return <div className="music-room-content">
-    <div className="gramophone" aria-hidden="true"><div className="gramophone-horn"/><div className="record"><i/></div><div className="gramophone-base"/></div>
-    <p className="room-quote">“Some songs are just songs. Some become memories.”</p>
-    <SoundtrackCard context="MUSIC ROOM" backgroundMusicOn={backgroundMusicOn} onToggleBackgroundMusic={onToggleBackgroundMusic}/>
-  </div>;
-}
-
-function SoundtrackCard({context,backgroundMusicOn,onToggleBackgroundMusic}:{context:"MUSIC ROOM"|"GRAND FINALE";backgroundMusicOn:boolean;onToggleBackgroundMusic:()=>void}) {
-  return <div className="song-player">
-    <div className="song-cover"><span>♫</span></div>
-    <div className="song-details"><small>THE HOPEVERSE · {context}</small><h2>{backgroundMusic.title}</h2><p>Your chosen soundtrack</p></div>
-    <button className="song-play" onClick={onToggleBackgroundMusic} aria-label={backgroundMusicOn?"Pause background music":"Play background music"} aria-pressed={backgroundMusicOn}>{backgroundMusicOn?"Ⅱ":"▶"}</button>
-    <p className="song-empty">{backgroundMusicOn?"Background music is enabled across the Hopeverse.":"Turn on the Hopeverse soundtrack whenever you like."}</p>
-  </div>;
 }
 
 const miniGames:{title:string;icon:string;index:number}[]=[
@@ -407,7 +396,7 @@ function PhotoGallery() {
   </section>;
 }
 
-function BirthdayFinale({onGarden,onRevisit,backgroundMusicOn,onToggleBackgroundMusic}:{onGarden:()=>void;onRevisit:()=>void;backgroundMusicOn:boolean;onToggleBackgroundMusic:()=>void}) {
+function BirthdayFinale({onGarden,onRevisit}:{onGarden:()=>void;onRevisit:()=>void}) {
   const thronePhoto=hopePhotos[0];
   return <section className="journey-scene finale-scene">
     <div className="fireworks" aria-hidden="true">{Array.from({length:5},(_,i)=><i key={i}/>)}</div>
@@ -419,7 +408,6 @@ function BirthdayFinale({onGarden,onRevisit,backgroundMusicOn,onToggleBackground
       <p className="journey-kicker">26 BEAUTIFUL YEARS COMPLETED · A NEW CHAPTER BEGINS</p>
       <h1>HAPPY 27TH<br/><em>BIRTHDAY, KHUSHI!</em></h1>
       <p className="finale-dedication">To the world, Khushi.<br/>To some, Hope.<br/>To this little universe, forever its princess.</p>
-      <SoundtrackCard context="GRAND FINALE" backgroundMusicOn={backgroundMusicOn} onToggleBackgroundMusic={onToggleBackgroundMusic}/>
       <button className="journey-button revisit-button" onClick={onRevisit}>REVISIT THE HOPEVERSE <span>↻</span></button>
     </div>
   </section>;
