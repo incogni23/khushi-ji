@@ -4,10 +4,11 @@
   "description": "",
   "type": "module",
   "scripts": {
-    "bundle": "tailwindcss -i ./src/tailwind.css -o ./tailwind.css --minify && esbuild src/main.tsx --bundle --outfile=hopeverse.js --format=iife --loader:.css=empty",
+    "bundle": "tailwindcss -i ./src/tailwind.css -o ./tailwind.css --minify && esbuild src/main.tsx --bundle --outfile=hopeverse.js --format=iife --loader:.css=empty && npm run stage",
     "dev": "npm run bundle && python3 -m http.server 5173 --bind 0.0.0.0",
     "build": "npm run bundle",
-    "preview": "python3 -m http.server 4173 --bind 0.0.0.0"
+    "preview": "python3 -m http.server 4173 --bind 0.0.0.0",
+    "stage": "mkdir -p dist/src dist/images && cp index.html hopeverse.js tailwind.css dist/ && cp src/styles.css src/redesign.css src/motion.css src/journey.css dist/src/ && cp -R images/hope dist/images/"
   },
   "keywords": [],
   "author": "",
