@@ -219,7 +219,7 @@ function WelcomeHome({onEnter,motionOn}:{onEnter:()=>void;motionOn:boolean}) {
 }
 
 const castleRooms:{id:RoomId;name:string;subtitle:string;icon:string}[]=[
-  {id:"library",name:"Royal Library",subtitle:"Five letters, chosen for you",icon:"✉"},
+  {id:"library",name:"Royal Library",subtitle:"Three letters, chosen for you",icon:"✉"},
   {id:"games",name:"Game Room",subtitle:"Play a little, win a wish",icon:"✧"},
   {id:"treasure",name:"Treasure Room",subtitle:"27 reasons to celebrate you",icon:"✦"},
   {id:"observatory",name:"Observatory",subtitle:"Wishes for the future",icon:"☾"},
@@ -271,7 +271,7 @@ function CastleRoom({room,onBack,onGarden}:{room:RoomId;onBack:()=>void;onGarden
 }
 
 function LibraryRoom() {
-  return <div className="library-room"><div className="library-shelves" aria-hidden="true"><span>✦</span><span>❦</span><span>✧</span><span>✦</span><span>❧</span></div><p className="room-intro">Five little letters. Open them in any order, and keep the ones you need close.</p><LetterGarden/></div>;
+  return <div className="library-room"><div className="library-shelves" aria-hidden="true"><span>✦</span><span>❦</span><span>✧</span><span>✦</span><span>❧</span></div><p className="room-intro">Three little letters. Open them in any order, and keep the ones you need close.</p><LetterGarden/></div>;
 }
 
 const miniGames:{title:string;icon:string;index:number}[]=[
@@ -580,6 +580,10 @@ function readLetterIds(key:string):number[]{
   }catch{return[]}
 }
 
+function renderLetterText(text:string) {
+  return text.split(/(\*[^*]+\*)/g).map((part,index)=>part.startsWith("*")&&part.endsWith("*")?<em key={index}>{part.slice(1,-1)}</em>:part);
+}
+
 type LetterFilter="all"|"favourites"|HopeLetter["mood"];
 
 function LetterGarden() {
@@ -592,7 +596,7 @@ function LetterGarden() {
   const [showFinal,setShowFinal]=useState(false);
   const [soundOn,setSoundOn]=useState(false);
   const audioContext=useRef<AudioContext|null>(null);
-  const moodFilters:LetterFilter[]=["all","happy","comfort","romantic","funny","favourites"];
+  const moodFilters:LetterFilter[]=["all",...new Set(letters.map(letter=>letter.mood)),"favourites"];
   const moodNames:Record<LetterFilter,string>={all:"All letters",happy:"Happy",comfort:"Comfort",romantic:"Romantic",funny:"Funny",favourites:"Favourites"};
   const visibleLetters=letters.filter(letter=>{
     const matchesMood=filter==="all"||(filter==="favourites"?favouriteIds.includes(letter.id):letter.mood===filter);
@@ -640,7 +644,7 @@ function LetterGarden() {
 
   return <section className="letter-garden">
     <div className="garden-intro">
-      <div><p className="garden-kicker">A LITTLE GARDEN OF WORDS</p><h2>Five letters, for the moments that matter</h2><p>Choose an envelope. Open them in any order. Keep the ones you want close.</p></div>
+      <div><p className="garden-kicker">A LITTLE GARDEN OF WORDS</p><h2>Three letters, for the moments that matter</h2><p>Choose an envelope. Open them in any order. Keep the ones you want close.</p></div>
       <div className="letter-counter"><strong>{openedCount}<span> / {letters.length}</span></strong><small>letters opened</small></div>
     </div>
     <div className="letter-tools">
@@ -674,21 +678,21 @@ function LetterGarden() {
       <button className="return-to-garden" onClick={()=>setSelectedLetter(null)}>← Return to the garden</button>
       <article className="letter-paper">
         <div className="letter-paper-top"><span>THE HOPEVERSE · LETTER {String(letters.findIndex(letter=>letter.id===selectedLetter.id)+1).padStart(2,"0")}</span><button aria-label={favouriteIds.includes(selectedLetter.id)?"Remove favourite":"Add favourite"} aria-pressed={favouriteIds.includes(selectedLetter.id)} onClick={()=>toggleFavourite(selectedLetter.id)}>{favouriteIds.includes(selectedLetter.id)?"♥":"♡"} Save favourite</button></div>
-        <p className="letter-dear">Dear Hope,</p>
+        <p className="letter-dear">{selectedLetter.greeting}</p>
         <h2>{selectedLetter.label}</h2>
-        <p className="letter-message">{selectedLetter.text}</p>
-        <p className="letter-signoff">With all my love, <span>your little universe</span></p>
+        <p className="letter-message">{renderLetterText(selectedLetter.text)}</p>
+        <p className="letter-signoff">{selectedLetter.closing}<span>{selectedLetter.signature}</span></p>
         <button className="needed-button" onClick={()=>surprise(true)}>I needed this today ♡</button>
       </article>
     </div>}
     {showFinal&&<div className="letter-overlay mood-romantic">
-      <button className="return-to-garden" onClick={()=>setShowFinal(false)}>← Back to all 5 letters</button>
+      <button className="return-to-garden" onClick={()=>setShowFinal(false)}>← Back to all {letters.length} letters</button>
       <article className="letter-paper golden-paper">
         <div className="letter-paper-top"><span>A SECRET FOR KHUSHI</span><span>✦</span></div>
-        <p className="letter-dear">For the girl who is always worth celebrating,</p>
+        <p className="letter-dear">{finalLetter.greeting}</p>
         <h2>{finalLetter.title}</h2>
-        <p className="letter-message">{finalLetter.text}</p>
-        <p className="letter-signoff">Always cheering for you, <span>The Hopeverse</span></p>
+        <p className="letter-message">{renderLetterText(finalLetter.text)}</p>
+        <p className="letter-signoff">{finalLetter.closing}<span>{finalLetter.signature}</span></p>
       </article>
     </div>}
   </section>;
